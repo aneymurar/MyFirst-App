@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trial Counter App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .count {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #764ba2;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-decrease {
+      background: #ff4d4d;
+      color: white;
+    }
+
+    .btn-reset {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-increase {
+      background: #2ed573;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Trial Counter App</h1>
+    <div class="count" id="count">0</div>
+    <div class="buttons">
+      <button class="btn-decrease" onclick="decrease()">-1</button>
+      <button class="btn-reset" onclick="reset()">Reset</button>
+      <button class="btn-increase" onclick="increase()">+1</button>
+    </div>
+  </div>
+
+  <script>
+    let value = 0;
+    const countDisplay = document.getElementById('count');
+
+    function updateDisplay() {
+      countDisplay.textContent = value;
+      if (value > 0) countDisplay.style.color = '#2ed573';
+      else if (value < 0) countDisplay.style.color = '#ff4d4d';
+      else countDisplay.style.color = '#764ba2';
+    }
+
+    function increase() {
+      value++;
+      updateDisplay();
+    }
+
+    function decrease() {
+      value--;
+      updateDisplay();
+    }
+
+    function reset() {
+      value = 0;
+      updateDisplay();
+    }
+  </script>
+
+</body>
+</html>
